@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЮгПромТехнологии — производство промышленного оборудования под ключ</title>
+<meta name="description" content="ЮгПромТехнологии: проектируем, производим и внедряем промышленное оборудование под ключ. Собственное производство, пусконаладка, гарантия. Майкоп, Адыгея.">
+<style>
+  :root{
+    --navy:#0b1c33;
+    --navy-2:#122a4a;
+    --orange:#f26a1b;
+    --orange-2:#ff8a3d;
+    --gray:#5b6b7f;
+    --light:#f4f6f9;
+    --white:#fff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',Roboto,Arial,sans-serif;color:var(--navy);line-height:1.6;background:var(--white)}
+  a{text-decoration:none;color:inherit}
+  .container{max-width:1180px;margin:0 auto;padding:0 20px}
+  .btn{display:inline-block;background:var(--orange);color:#fff;padding:14px 30px;border-radius:6px;font-weight:600;transition:.2s;border:none;cursor:pointer;font-size:16px}
+  .btn:hover{background:var(--orange-2);transform:translateY(-2px)}
+  .btn-outline{background:transparent;border:2px solid var(--orange);color:var(--orange)}
+  .btn-outline:hover{background:var(--orange);color:#fff}
+
+  /* HEADER */
+  header{position:sticky;top:0;z-index:100;background:rgba(11,28,51,.97);backdrop-filter:blur(8px);color:#fff}
+  .header-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{font-size:22px;font-weight:800;letter-spacing:.5px}
+  .logo span{color:var(--orange)}
+  nav ul{display:flex;gap:28px;list-style:none}
+  nav a{font-size:15px;opacity:.9;transition:.2s}
+  nav a:hover{color:var(--orange);opacity:1}
+  .header-phone{font-weight:700;font-size:17px}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+  .burger span{width:26px;height:2px;background:#fff}
+
+  /* HERO */
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;padding:90px 0 100px;position:relative;overflow:hidden}
+  .hero::after{content:'';position:absolute;right:-100px;top:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(242,106,27,.25),transparent 70%);border-radius:50%}
+  .hero h1{font-size:46px;line-height:1.15;max-width:760px;margin-bottom:24px;font-weight:800}
+  .hero p{font-size:19px;max-width:620px;opacity:.9;margin-bottom:36px}
+  .hero-btns{display:flex;gap:16px;flex-wrap:wrap}
+  .hero-stats{display:flex;gap:50px;margin-top:60px;flex-wrap:wrap}
+  .stat b{font-size:38px;color:var(--orange);display:block;line-height:1}
+  .stat span{font-size:15px;opacity:.85}
+
+  /* SECTIONS */
+  section{padding:80px 0}
+  .section-title{font-size:34px;font-weight:800;margin-bottom:16px}
+  .section-sub{color:var(--gray);font-size:18px;max-width:680px;margin-bottom:48px}
+  .bg-light{background:var(--light)}
+
+  /* WHY US */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px}
+  .card{background:#fff;border-radius:12px;padding:32px;box-shadow:0 4px 24px rgba(11,28,51,.07);border-top:4px solid var(--orange);transition:.25s}
+  .card:hover{transform:translateY(-6px);box-shadow:0 12px 36px rgba(11,28,51,.12)}
+  .card h3{font-size:20px;margin-bottom:12px}
+  .card p{color:var(--gray);font-size:15px}
+
+  /* SERVICES */
+  .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+  .service{background:#fff;border-radius:10px;padding:28px;border:1px solid #e3e8ef;transition:.25s}
+  .service:hover{border-color:var(--orange);box-shadow:0 8px 28px rgba(242,106,27,.12)}
+  .service .num{font-size:13px;font-weight:700;color:var(--orange);letter-spacing:1px;margin-bottom:10px}
+  .service h3{font-size:18px;margin-bottom:8px}
+  .service p{color:var(--gray);font-size:14px}
+
+  /* STEPS */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+  .step{background:#fff;border-radius:10px;padding:26px;position:relative;border:1px solid #e3e8ef}
+  .step .badge{width:38px;height:38px;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:14px}
+  .step h3{font-size:17px;margin-bottom:8px}
+  .step p{color:var(--gray);font-size:14px}
+
+  /* PRICES */
+  .price-table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 24px rgba(11,28,51,.07)}
+  .price-table th{background:var(--navy);color:#fff;text-align:left;padding:18px 24px;font-size:15px}
+  .price-table td{padding:18px 24px;border-bottom:1px solid #eef1f5;font-size:16px}
+  .price-table tr:last-child td{border-bottom:none}
+  .price-table td:last-child{font-weight:700;color:var(--orange);white-space:nowrap}
+  .price-table tr:hover td{background:#fafbfc}
+
+  /* FAQ */
+  .faq-item{background:#fff;border-radius:10px;margin-bottom:14px;border:1px solid #e3e8ef;overflow:hidden}
+  .faq-q{padding:20px 24px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:17px}
+  .faq-q::after{content:'+';font-size:24px;color:var(--orange);font-weight:400;transition:.2s}
+  .faq-item.open .faq-q::after{transform:rotate(45deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 24px;color:var(--gray)}
+  .faq-item.open .faq-a{max-height:300px;padding-bottom:22px}
+
+  /* CTA */
+  .cta{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;text-align:center;border-radius:16px;padding:60px 30px;margin:0 auto;max-width:1180px}
+  .cta h2{font-size:32px;margin-bottom:14px}
+  .cta p{opacity:.9;margin-bottom:28px;font-size:17px}
+
+  /* FOOTER */
+  footer{background:var(--navy);color:#fff;padding:50px 0 24px;margin-top:80px}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:36px}
+  footer h4{margin-bottom:16px;font-size:16px}
+  footer p,footer a{color:rgba(255,255,255,.75);font-size:15px;transition:.2s}
+  footer a:hover{color:var(--orange)}
+  footer ul{list-style:none}
+  footer li{margin-bottom:8px}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.15);padding-top:22px;text-align:center;font-size:14px;color:rgba(255,255,255,.6)}
+
+  @media(max-width:860px){
+    nav{display:none}
+    .burger{display:flex}
+    .header-phone{display:none}
+    .hero h1{font-size:32px}
+    .section-title{font-size:26px}
+    .footer-grid{grid-template-columns:1fr}
+    .price-table{display:block;overflow-x:auto}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container header-inner">
+    <div class="logo">Юг<span>ПромТехнологии</span></div>
+    <nav>
+      <ul>
+        <li><a href="#services">Услуги</a></li>
+        <li><a href="#steps">Этапы</a></li>
+        <li><a href="#prices">Цены</a></li>
+        <li><a href="#faq">Вопросы</a></li>
+        <li><a href="#contact">Контакты</a></li>
+      </ul>
+    </nav>
+    <div class="header-phone">+7 (952) 863-95-16</div>
+    <div class="burger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1>Производство промышленного оборудования под ключ: от проекта до пусконаладки</h1>
+    <p>Проектируем, производим и внедряем оборудование и системы управления. Один исполнитель на весь цикл: конструкторская документация, производство, ПО и пусконаладка на объекте.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn">Получить коммерческое предложение</a>
+      <a href="#services" class="btn btn-outline">Наши услуги</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>10+</b><span>лет на рынке</span></div>
+      <div class="stat"><b>100+</b><span>выполненных проектов</span></div>
+      <div class="stat"><b>100+</b><span>единиц оборудования</span></div>
+      <div class="stat"><b>100%</b><span>собственное производство</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-light">
+  <div class="container">
+    <h2 class="section-title">Почему выбирают нас</h2>
+    <p class="section-sub">Проектируем, производим и программируем сами. Не перепродаём готовые решения и не перекладываем работу на субподряд.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Собственное производство</h3>
+        <p>Собираем оборудование и шкафы управления на своём участке. Проверяем на стенде перед отгрузкой, передаём паспорт и протоколы испытаний.</p>
+      </div>
+      <div class="card">
+        <h3>Полный цикл</h3>
+        <p>Аудит → проектирование → производство → программирование → пусконаладка → сервис. Заказчик видит, на какой стадии проект.</p>
+      </div>
+      <div class="card">
+        <h3>Передаём документацию</h3>
+        <p>Схемы, спецификации и исходники программ остаются у заказчика. Служба эксплуатации может обслуживать систему без нас.</p>
+      </div>
+      <div class="card">
+        <h3>Гарантия и сервис</h3>
+        <p>Даём гарантию на оборудование и работы. Работаем по всей России и СНГ, консультируем удалённо, выезжаем на объект.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <h2 class="section-title">Наши услуги</h2>
+    <p class="section-sub">Реализуем проекты в комплексе или по отдельным этапам — можно заказать только проектирование, производство или пусконаладку.</p>
+    <div class="services-grid">
+      <div class="service">
+        <div class="num">01</div>
+        <h3>Аудит и техническое задание</h3>
+        <p>Проверяем оборудование и системы управления, формируем ТЗ и рекомендации.</p>
+      </div>
+      <div class="service">
+        <div class="num">02</div>
+        <h3>Проектирование</h3>
+        <p>Разрабатываем архитектуру, схемы и спецификацию. Подбираем комплектующие и ПО.</p>
+      </div>
+      <div class="service">
+        <div class="num">03</div>
+        <h3>Производство оборудования</h3>
+        <p>Изготавливаем оборудование и шкафы управления на собственном участке.</p>
+      </div>
+      <div class="service">
+        <div class="num">04</div>
+        <h3>Программирование</h3>
+        <p>Пишем логику для ПЛК, HMI и SCADA. Настраиваем обмен и диспетчеризацию.</p>
+      </div>
+      <div class="service">
+        <div class="num">05</div>
+        <h3>Пусконаладка</h3>
+        <p>Подключаем на объекте, проверяем режимы, обучаем персонал.</p>
+      </div>
+      <div class="service">
+        <div class="num">06</div>
+        <h3>Сервис и сопровождение</h3>
+        <p>Удалённый мониторинг, архивирование, техническая поддержка.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="steps" class="bg-light">
+  <div class="container">
+    <h2 class="section-title">Как проходит внедрение</h2>
+    <p class="section-sub">Работу ведём поэтапно. Заказчик видит, на какой стадии проект и за что платит.</p>
+    <div class="steps">
+      <div class="step"><div class="badge">1</div><h3>Аудит</h3><p>Проверяем оборудование и системы. Результат — техническое задание.</p></div>
+      <div class="step"><div class="badge">2</div><h3>Проектирование</h3><p>Разрабатываем архитектуру, схемы и спецификацию.</p></div>
+      <div class="step"><div class="badge">3</div><h3>Производство</h3><p>Изготавливаем оборудование, проверяем на стенде.</p></div>
+      <div class="step"><div class="badge">4</div><h3>Программирование</h3><p>Пишем ПО для ПЛК, HMI и SCADA, настраиваем обмен.</p></div>
+      <div class="step"><div class="badge">5</div><h3>Пусконаладка</h3><p>Подключаем на объекте, проверяем режимы, обучаем персонал.</p></div>
+      <div class="step"><div class="badge">6</div><h3>Диспетчеризация</h3><p>Настраиваем удалённый мониторинг и архивирование.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="prices">
+  <div class="container">
+    <h2 class="section-title">Стоимость работ</h2>
+    <p class="section-sub">Базовые цены зависят от масштаба объекта и состава работ. Точную смету готовим после аудита.</p>
+    <table class="price-table">
+      <thead>
+        <tr><th>Направление</th><th>Цена от, руб.</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Проектирование</td><td>от 100 000</td></tr>
+        <tr><td>Шкаф управления</td><td>от 35 000</td></tr>
+        <tr><td>Программирование ПЛК и SCADA</td><td>от 250 000</td></tr>
+        <tr><td>Пусконаладочные работы</td><td>от 200 000</td></tr>
+        <tr><td>Комплекс под ключ</td><td>от 1 200 000</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="faq" class="bg-light">
+  <div class="container">
+    <h2 class="section-title">Частые вопросы</h2>
+    <p class="section-sub">Отвечаем на вопросы, которые задают чаще всего.</p>
+
+    <div class="faq-item">
+      <div class="faq-q">Сколько времени занимает внедрение?</div>
+      <div class="faq-a">Зависит от сложности. Типовой проект занимает от 2 до 4 месяцев. Комплексная автоматизация цеха — от 6 месяцев. Сроки фиксируем в договоре.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Вы производите оборудование сами?</div>
+      <div class="faq-a">Да. У нас собственное производство. Изготавливаем оборудование и шкафы управления на своём участке, проверяем на стенде перед отгрузкой, передаём паспорт и протоколы испытаний.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Можно ли заказать только проектирование или только ПО?</div>
+      <div class="faq-a">Да. Работаем как по полному циклу, так и по отдельным этапам. Можно заказать аудит, проект, производство, программирование или пусконаладку отдельно.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Работаете ли вы в регионах?</div>
+      <div class="faq-a">Да. Работаем по всей России и СНГ. Доставляем оборудование в регионы, выезжаем на пусконаладку, консультируем удалённо.</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="cta">
+      <h2>Опишите вашу задачу</h2>
+      <p>Отправьте краткое техническое задание или опишите задачу — подготовим решение и детальное коммерческое предложение.</p>
+      <a href="mailto:Ugpromtech01@gmail.com" class="btn">Отправить запрос</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom:14px">Юг<span>ПромТехнологии</span></div>
+        <p>Проектирование, производство и внедрение промышленного оборудования под ключ. Собственное производство, пусконаладка, гарантия.</p>
+      </div>
+      <div>
+        <h4>Разделы</h4>
+        <ul>
+          <li><a href="#services">Услуги</a></li>
+          <li><a href="#steps">Этапы</a></li>
+          <li><a href="#prices">Цены</a></li>
+          <li><a href="#faq">Вопросы</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Контакты</h4>
+        <ul>
+          <li>+7 (952) 863-95-16</li>
+          <li>Ugpromtech01@gmail.com</li>
+          <li>Россия, Республика Адыгея, г. Майкоп</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2025 ЮгПромТехнологии. Все права защищены.</div>
+  </div>
+</footer>
+
+<script>
+  // FAQ аккордеон
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // Мобильное меню (простое)
+  const burger = document.querySelector('.burger');
+  burger.addEventListener('click', () => {
+    const nav = document.querySelector('nav');
+    if (nav.style.display === 'block') {
+      nav.style.display = 'none';
+    } else {
+      nav.style.display = 'block';
+      nav.style.position = 'absolute';
+      nav.style.top = '72px';
+      nav.style.left = '0';
+      nav.style.right = '0';
+      nav.style.background = '#0b1c33';
+      nav.style.padding = '20px';
+    }
+  });
+</script>
+</body>
+</html>
